@@ -4,8 +4,8 @@ Categories:
   - Connectivity
 License: GPL-3.0-only
 AuthorName: PRT
-SourceCode: https://github.com/REPLACE-WITH-USER/clip-sync
-IssueTracker: https://github.com/REPLACE-WITH-USER/clip-sync/issues
+SourceCode: https://github.com/ulas2205/ClipSync
+IssueTracker: https://github.com/ulas2205/ClipSync/issues
 AutoName: Pano Paylaş
 Summary: "PC ile cihaz arasında pano senkronu ve dosya paylaşımı"
 
@@ -15,7 +15,7 @@ Description: |
   klasörü arasında eşitlenir; boyut limiti yoktur.
 
 RepoType: git
-Repo: https://github.com/REPLACE-WITH-USER/clip-sync
+Repo: https://github.com/ulas2205/ClipSync
 
 # Builds:
 #  - versionName: 1.0
