@@ -7,11 +7,11 @@ AuthorName: PRT
 SourceCode: https://github.com/ulas2205/ClipSync
 IssueTracker: https://github.com/ulas2205/ClipSync/issues
 AutoName: Pano Paylaş
-Summary: "PC ile cihaz arasında pano senkronu ve dosya paylaşımı"
+Summary: "PC ile telefon arasında pano senkronu ve dosya paylaşımı"
 
 Description: |
-  PC'de kopyalanan metin cihaz panosuna, cihazda kopyalanan metin
-  PC panosuna gider. Dosyalar PC'de C:\Pano ile cihazda Pano
+  PC'de kopyalanan metin telefon panosuna, telefonda kopyalanan metin
+  PC panosuna gider. Dosyalar PC'de C:\Pano ile telefonda Pano
   klasörü arasında eşitlenir; boyut limiti yoktur.
 
 RepoType: git
