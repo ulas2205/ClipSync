@@ -96,8 +96,8 @@ public class SyncService extends Service {
         }
         bildirimBuilder = b;
         b.setSmallIcon(android.R.drawable.ic_menu_share);
-        b.setContentTitle("Pano Paylaş çalışıyor");
-        b.setContentText("PC ile pano / dosya senkronu açık");
+        b.setContentTitle("ClipSync is running");
+        b.setContentText("Clipboard and file sync with PC is on");
         b.setContentIntent(pi);
         b.setOngoing(true);
         Notification n = b.build();
@@ -121,7 +121,7 @@ public class SyncService extends Service {
         if (yuzde == sonBildirimYuzde) return;
         sonBildirimYuzde = yuzde;
         try {
-            bildirimBuilder.setContentTitle("Dosya aktarımı");
+            bildirimBuilder.setContentTitle("File transfer");
             if (toplam > 0) {
                 bildirimBuilder.setContentText(yon + ": " + dosya + " "
                         + String.format("%.1f / %.1f MB (%%%d)", yapilan / 1048576.0, toplam / 1048576.0, yuzde));
@@ -140,8 +140,8 @@ public class SyncService extends Service {
         sonBildirimYuzde = -1;
         if (bildirimBuilder == null) return;
         try {
-            bildirimBuilder.setContentTitle("Pano Paylaş çalışıyor");
-            bildirimBuilder.setContentText("PC ile pano / dosya senkronu açık");
+            bildirimBuilder.setContentTitle("ClipSync is running");
+            bildirimBuilder.setContentText("Clipboard and file sync with PC is on");
             bildirimBuilder.setProgress(0, 0, false);
             NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm != null) nm.notify(1, bildirimBuilder.build());
@@ -184,7 +184,7 @@ public class SyncService extends Service {
                 Long pboyut = pc.get(ad);
                 if (pboyut == null || pboyut.longValue() != f.length()) {
                     aktarimSuruyor = true;
-                    aktarimYon = "PC'ye gönderiliyor";
+                    aktarimYon = "Uploading to PC";
                     aktarimDosya = ad;
                     aktarimYapilan = 0;
                     aktarimToplam = f.length();
@@ -217,7 +217,7 @@ public class SyncService extends Service {
                 if (!varMi || boyutFarki) {
                     java.io.File gecici = new java.io.File(panoDir, ".sync-tmp-" + ad);
                     aktarimSuruyor = true;
-                    aktarimYon = "Cihaz'a indiriliyor";
+                    aktarimYon = "Downloading to phone";
                     aktarimDosya = ad;
                     aktarimYapilan = 0;
                     aktarimToplam = e.getValue() != null ? e.getValue().longValue() : -1;

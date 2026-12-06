@@ -1,18 +1,18 @@
-# F-Droid metadata taslağı - GitHub reposu açılınca
-# SourceCode/Repo adreslerindeki REPLACE kısmını doldurun.
+# F-Droid metadata draft - fill in the REPLACE parts once the GitHub repo exists.
 Categories:
   - Connectivity
 License: GPL-3.0-only
 AuthorName: PRT
 SourceCode: https://github.com/ulas2205/ClipSync
 IssueTracker: https://github.com/ulas2205/ClipSync/issues
-AutoName: Pano Paylaş
-Summary: "PC ile telefon arasında pano senkronu ve dosya paylaşımı"
+AutoName: ClipSync
+Summary: "Clipboard and file sync between PC and phone"
 
 Description: |
-  PC'de kopyalanan metin telefon panosuna, telefonda kopyalanan metin
-  PC panosuna gider. Dosyalar PC'de C:\Pano ile telefonda Pano
-  klasörü arasında eşitlenir; boyut limiti yoktur.
+  Text copied on your PC appears on your phone and vice versa.
+  Files sync automatically between C:\Pano on your PC and the
+  Pano folder on your phone, over your local network only.
+  No cloud, no account, no file size limit.
 
 RepoType: git
 Repo: https://github.com/ulas2205/ClipSync

@@ -13,7 +13,7 @@
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
 
     <application
-        android:label="Pano Paylaş"
+        android:label="ClipSync"
         android:allowBackup="false"
         android:usesCleartextTraffic="true">
 

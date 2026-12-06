@@ -68,7 +68,7 @@ public class MainActivity extends Activity {
         root.setBackgroundColor(Ui.zemin(this));
 
         TextView baslik = new TextView(this);
-        baslik.setText("Pano Paylaş (PC <-> Cihaz)");
+        baslik.setText("ClipSync (PC <-> Phone)");
         baslik.setTextSize(22);
         baslik.setTextColor(Ui.metin(this));
         baslik.setTypeface(null, android.graphics.Typeface.BOLD);
@@ -76,8 +76,8 @@ public class MainActivity extends Activity {
         root.addView(baslik);
 
         TextView aciklama = new TextView(this);
-        aciklama.setText("Senkron açıkken iki tarafta kopyalanan metin karşı tarafa gider. "
-                + "Dosyalar PC'de C:\\Pano ile cihazda Pano klasörü arasındadır.");
+        aciklama.setText("When sync is on, copied text goes to the other side automatically. "
+                + "Files sync between C:\\Pano on your PC and the Pano folder on your phone.");
         aciklama.setTextSize(14);
         aciklama.setTextColor(Ui.ikincilMetin(this));
         root.addView(aciklama);
@@ -117,7 +117,7 @@ public class MainActivity extends Activity {
         satir.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 4));
         root.addView(satir);
         Button baslatBtn = new Button(this);
-        baslatBtn.setText("Senkronu başlat");
+        baslatBtn.setText("Start sync");
         Ui.kucukDugmeStili(baslatBtn, this, true);
         baslatBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { senkronBaslat(); }
@@ -128,12 +128,12 @@ public class MainActivity extends Activity {
         satir.addView(baslatBtn, blp);
 
         Button durdurBtn = new Button(this);
-        durdurBtn.setText("Senkronu durdur");
+        durdurBtn.setText("Stop sync");
         Ui.kucukDugmeStili(durdurBtn, this, false);
         durdurBtn.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 stopService(new Intent(MainActivity.this, SyncService.class));
-                log("Senkron durduruldu.");
+                log("Sync stopped.");
                 durumKartiniGuncelle();
             }
         });
@@ -158,7 +158,7 @@ public class MainActivity extends Activity {
         dosyalarLayout.setOrientation(LinearLayout.VERTICAL);
 
         TextView gunlukBaslik = new TextView(this);
-        gunlukBaslik.setText("Durum:");
+        gunlukBaslik.setText("Status:");
         gunlukBaslik.setTextSize(15);
         gunlukBaslik.setTextColor(Ui.ikincilMetin(this));
         root.addView(gunlukBaslik);
@@ -173,7 +173,7 @@ public class MainActivity extends Activity {
         scroll.setBackgroundColor(Ui.zemin(this));
         scroll.addView(root);
         TextView altBilgi = new TextView(this);
-        altBilgi.setText("Yerel ağda doğrudan senkron • PC " + a.host + ":" + a.port);
+        altBilgi.setText("Direct sync on your local network • PC " + a.host + ":" + a.port);
         altBilgi.setTextSize(10);
         altBilgi.setTextColor(Ui.ikincilMetin(this));
         altBilgi.setGravity(android.view.Gravity.CENTER);
@@ -187,7 +187,7 @@ public class MainActivity extends Activity {
         setContentView(sayfa);
         Ui.pencereyiBoy(this);
 
-        log(senkronCalisiyorMu() ? "Senkron çalışıyor." : "Senkron kapalı.");
+        log(senkronCalisiyorMu() ? "Sync is on." : "Sync is off.");
         durumKartiniGuncelle();
         aktarimHandler = new Handler(Looper.getMainLooper());
         aktarimGuncelleRunnable = new Runnable() {
@@ -354,10 +354,10 @@ public class MainActivity extends Activity {
     private void durumKartiniGuncelle() {
         if (durumKartTv == null || durumNoktaTv == null) return;
         if (senkronCalisiyorMu()) {
-            durumKartTv.setText("Senkron çalışıyor");
+            durumKartTv.setText("Sync is on");
             durumNoktaTv.setTextColor(0xFF2E7D32);
         } else {
-            durumKartTv.setText("Senkron kapalı");
+            durumKartTv.setText("Sync is off");
             durumNoktaTv.setTextColor(0xFF9E9E9E);
         }
     }
@@ -368,7 +368,7 @@ public class MainActivity extends Activity {
             Intent i = new Intent(this, SyncService.class);
             if (Build.VERSION.SDK_INT >= 26) startForegroundService(i);
             else startService(i);
-            log("Senkron başlatıldı.");
+            log("Sync started.");
             durumKartiniGuncelle();
         } catch (Exception e) {
             log("Servis başlatılamadı: " + e.getMessage());
@@ -585,7 +585,7 @@ public class MainActivity extends Activity {
                 arkaPlanda(new Runnable() {
                     @Override public void run() { uriYukle(u); }
                 });
-                log("Paylaşılan dosya PC'ye gönderiliyor...");
+                log("Sending shared file to PC...");
             } else if (text != null && text.length() > 0) {
                 final String metin = text.toString();
                 final String h = ClipApi.sha(metin);
@@ -603,8 +603,8 @@ public class MainActivity extends Activity {
                             SharedPreferences.Editor ed = ClipApi.senkronPrefs(MainActivity.this).edit();
                             if (seq >= 0) ed.putLong("seq", seq);
                             ed.apply();
-                            log("Paylaşılan metin PC panosuna gönderildi.");
-                            toast("Metin PC panosuna gönderildi");
+                            log("Shared text sent to PC clipboard.");
+                            toast("Text sent to PC clipboard");
                         } catch (Exception e) {
                             log("Paylaşılan metin gönderilemedi: " + e.getMessage());
                         }
@@ -621,7 +621,7 @@ public class MainActivity extends Activity {
                             for (Uri u : uris) uriYukle(u);
                         }
                     });
-                    log(uris.size() + " dosya PC'ye gönderiliyor...");
+                    log(uris.size() + " file(s) being sent to PC...");
                 }
             } catch (Exception e) {
                 log("Paylaşım işlenemedi: " + e.getMessage());

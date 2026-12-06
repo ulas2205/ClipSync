@@ -1,58 +1,43 @@
-# Pano Paylaş (PC <-> Telefon)
+# ClipSync (PC <-> Phone)
 
-PC ile telefon arasında metin panosu senkronu ve dosya paylaşımı.
+Clipboard and file sync between your PC and Android phone over your local network — no cloud, no account.
 
-## Klasörler (sabit)
+## Folders (fixed)
 
 - PC: `C:\Pano`
-- Telefon: `/sdcard/Pano` (ana dizin)
+- Phone: `/sdcard/Pano` (top-level folder)
 
-Dosya aktarımları bu iki klasör arasındadır. Telefonda indirmelerin
-`/sdcard/Pano`'ya yazılabilmesi için uygulamada "tüm dosya erişimi"
-açılmalıdır (uygulamadaki ilgili buton ayar ekranını açar; bu telefonda
-verildi). İzin yoksa indirmeler yedek olarak `Download/Pano`'ya gider.
+File transfers happen between these two folders. For downloads to be written to `/sdcard/Pano` on the phone, "all files access" must be enabled in the app (its button opens the system settings screen; already granted on the author's phone). Without it, downloads fall back to `Download/Pano`.
 
-## PC tarafı
+## PC side
 
-- Çalıştır: `pc\ClipSyncPc.exe` (tepside çalışır)
-- Derleme: `powershell -ExecutionPolicy Bypass -File pc\build-pc.ps1`
-- Dinleme portu: `8765` (sabit)
-- Anahtar (token): `ulas-pano` — değiştirmek istersen exe yanına
-  `token.txt` koyup ilk satıra anahtarı yaz.
-- PC panosundaki metin değişimi otomatik senkronlanır; telefondan gelen
-  metin PC panosuna kopyalanıp tepsi bildirimi çıkar.
-- Tepsi menüsü: Durum göster / Paylaşım klasörünü aç / Açılışta başlat / Çıkış
-- Günlük: `pc\clip-sync.log`
+- Run: `pc\ClipSyncPc.exe` (runs in the system tray)
+- Build: `powershell -ExecutionPolicy Bypass -File pc\build-pc.ps1`
+- Listening port: `8765` (fixed)
+- Token: `ulas-pano` — to change it, put a `token.txt` next to the exe with the token on the first line.
+- Clipboard changes on the PC sync automatically; text arriving from the phone is copied to the PC clipboard and a tray notification is shown.
+- Tray menu: Show status / Open shared folder / Start at logon / Exit
+- Log: `pc\clip-sync.log`
 
-## Telefon tarafı
+## Phone side
 
 - APK: `android\build\clip-sync.apk`
-- Derleme: `powershell -ExecutionPolicy Bypass -File android\build.ps1`
-- Ekran sade: yalnız **Senkronu başlat / Senkronu durdur** ve
-  durum satırı. PC ayarı kayıtlı kullanılır: `192.168.0.14:8765`,
-  anahtar `ulas-pano` (ekranda alan gösterilmez).
-- Senkron açıkken iki tarafta kopyalanan metin otomatik karşı
-  tarafa gider; ayrıca butonla gönderme gerekmez.
-- Paylaş menüsünden "Pano Paylaş" seçilirse metin PC panosuna,
-  dosya `C:\Pano` klasörüne gönderilir.
+- Build: `powershell -ExecutionPolicy Bypass -File android\build.ps1`
+- Screen is minimal: only **Start sync / Stop sync** and a status line. PC settings are stored and used in the background (no fields shown on screen).
+- While sync is on, text copied on either side goes to the other side automatically — no send button needed.
+- Sharing text or files to "ClipSync" from any app sends the text to the PC clipboard and the file to the `C:\Pano` folder.
 
-## Notlar
+## Notes
 
-- Pano senkronu metin içindir; dosya ayrı yoldan gönderilir.
-- Dosya boyut limiti yoktur: aktarımlar akış (streaming) ile yapılır.
-- Senkron açıkken `C:\Pano` ile telefon `Pano` klasörü otomatik
-  eşlenir (eklenen/değişen dosyalar; silme yayılmaz).
-- İlerleme: telefonda uygulama ekranında çubuk, uygulama kapalıyken
-  bildirimde yüzde; PC'de sağ altta aktarım penceresi.
-- Android, arka plandaki uygulamaların pano okumasını kısıtlar.
-  Bu yüzden telefonda kopyalanan metnin PC'ye gitmesi; uygulama
-  açıldığında (otomatik), paylaş menüsünden veya "Telefon panosunu
-  PC'ye gönder" butonuyla olur. PC'den telefona alma arka planda çalışır.
-- Ağ: PC `192.168.0.14` ve telefon `192.168.0.29` bu ağda statik IP.
-  PC uygulaması yalnız ev ağı (LAN) üzerinden konuşur, internete açılmaz.
+- Clipboard sync is for text; files travel their own path.
+- There is no file size limit: transfers are streamed.
+- While sync is on, the `C:\Pano` folder and the phone's `Pano` folder stay in sync automatically (added/changed files; deletions are not propagated).
+- Progress: a bar on the phone screen while the app is open, percentage in the notification when it is closed, and a transfer window on the PC.
+- Android restricts clipboard reading for background apps. So text copied on the phone reaches the PC when the app is opened (automatic) or via the share sheet; receiving from the PC works in the background.
+- Both devices use static IPs on the home LAN. The PC app only talks over the LAN and never reaches the internet.
 
-## Test edildi (05.12.2026)
+## Verified (2026-12-05)
 
-- PC panosu -> telefon panosu (buton ve arka plan servisi)
-- Telefon panosu/metni -> PC panosu (paylaş yolu)
-- `C:\Pano` -> telefon `/sdcard/Pano` dosya indirme
+- PC clipboard -> phone clipboard (button and background service)
+- Phone clipboard/text -> PC clipboard (share flow)
+- `C:\Pano` -> phone `/sdcard/Pano` file download
