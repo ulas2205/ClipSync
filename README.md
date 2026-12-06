@@ -1,3 +1,5 @@
+<p align="center"><img src="icon-512.png" width="128" alt="ClipSync logo"></p>
+
 # ClipSync (PC <-> Phone)
 
 Clipboard and file sync between your PC and Android phone over your local network — no cloud, no account.
@@ -41,3 +43,20 @@ File transfers happen between these two folders. For downloads to be written to 
 - PC clipboard -> phone clipboard (button and background service)
 - Phone clipboard/text -> PC clipboard (share flow)
 - `C:\Pano` -> phone `/sdcard/Pano` file download
+
+## Support
+
+If this app is useful to you, you can buy me a coffee:
+
+<p><img src="assets/bitcoin-512.png" width="48" alt="Bitcoin logo"> <b>Bitcoin (BTC):</b></p>
+
+```
+bc1qwldk2dzlvxc6xqyvtxqz6ade90srvlxkvxfazs
+```
+
+**IBAN (bank transfer):**
+
+```
+TR22 0003 2000 0000 0090 2780 07
+Ulaş Çavuşoğlu
+```

@@ -26,9 +26,14 @@ $classes = Get-ChildItem -LiteralPath (Join-Path $out 'classes') -Recurse -Filte
 & (Join-Path $bt 'd8.bat') --lib $jar --min-api 26 --output $out $classes
 if ($LASTEXITCODE -ne 0) { throw 'd8 basarisiz' }
 
+Write-Host '[*] aapt2 compile'
+$compiled = Join-Path $out 'res.zip'
+& (Join-Path $bt 'aapt2.exe') compile --dir (Join-Path $root 'res') -o $compiled
+if ($LASTEXITCODE -ne 0) { throw 'aapt2 compile basarisiz' }
+
 Write-Host '[*] aapt2 link'
 $unsigned = Join-Path $out 'unsigned.apk'
-& (Join-Path $bt 'aapt2.exe') link -o $unsigned --manifest (Join-Path $root 'AndroidManifest.xml') -I $jar --min-sdk-version 26 --target-sdk-version 36 --version-code 1 --version-name 1.0
+& (Join-Path $bt 'aapt2.exe') link -o $unsigned --manifest (Join-Path $root 'AndroidManifest.xml') -I $jar --min-sdk-version 26 --target-sdk-version 36 --version-code 1 --version-name 1.0 $compiled
 if ($LASTEXITCODE -ne 0) { throw 'aapt2 basarisiz' }
 
 Write-Host '[*] classes.dex ekleniyor'
