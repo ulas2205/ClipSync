@@ -1,0 +1,16 @@
+# Derleme çıktıları
+android/build/
+pc/*.exe
+*.apk
+
+# Anahtarlar ve yerel ayarlar (repoya girmez)
+*.jks
+*.keystore
+pc/token.txt
+
+# Günlük
+pc/clip-sync.log
+
+# Sistem
+.DS_Store
+Thumbs.db
