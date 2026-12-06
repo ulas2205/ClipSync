@@ -4,6 +4,11 @@
 
 Clipboard and file sync between your PC and Android phone over your local network — no cloud, no account.
 
+## Download
+
+- Android APK: [clip-sync.apk (v1.0)](https://github.com/ulas2205/ClipSync/releases/download/v1.0/clip-sync.apk)
+- PC app: [ClipSyncPc.exe (v1.0)](https://github.com/ulas2205/ClipSync/releases/download/v1.0/ClipSyncPc.exe)
+
 ## Folders (fixed)
 
 - PC: `C:\Pano`
